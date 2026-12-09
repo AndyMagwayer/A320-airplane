@@ -12,7 +12,7 @@ This project provides a browser-based 3D experience. It uses a lightweight Expre
 
 - **3D Rendering**: Real-time rendering of the `assets/plane.obj` 3D model.
 - **Scroll Animations**: Integration of GSAP ScrollTrigger for synchronized 3D viewport transitions.
-- **Asset Management**: Includes optimized environment textures and background imagery stored in `src/assets/images`.
+- **Asset Management**: Includes environment textures and background imagery stored in `src/assets/images`.
 - **Utility Tooling**: Automated asset processing script `scripts/generate_plane_obj.js`.
 
 ## Technology Stack
@@ -50,7 +50,7 @@ bun run dev
 npm run dev
 ```
 
-Access the application in your browser at `http://localhost:3000` (or as configured in `server.js`).
+Access the application in your browser at `http://localhost:3000`.
 
 ## Project Structure
 
@@ -72,4 +72,3 @@ Contributions are welcome. Please ensure:
 - New assets are optimized for web performance.
 - Rendering logic updates are verified against the existing GSAP implementation.
 - Pull requests maintain the architectural integrity of the project.
-<!-- David Maintenance Verified: 2026-12-09 07:53:24 (Asia/Tashkent) -->
