@@ -3,28 +3,34 @@
 This project provides an interactive 3D visualization of an Airbus A320 model, utilizing Three.js and GSAP ScrollTrigger to provide a smooth, scroll-based experience.
 
 ## Overview
-The A320-airplane repository is a frontend-focused educational project designed to showcase a 3D model of an A320 aircraft. It leverages web-based 3D rendering to create an immersive visual experience, moving away from static images to dynamic interactive models.
+The A320-airplane repository is a frontend-focused project designed to showcase a 3D model of an A320 aircraft. It leverages web-based 3D rendering to create an immersive visual experience via Three.js and GSAP.
+
+## Features
+- **3D Rendering**: Interactive visualization of `plane.obj` using Three.js.
+- **Scroll Animations**: GSAP ScrollTrigger integration for dynamic viewing transitions.
+- **Asset Management**: Includes optimized backgrounds and textures located in `src/assets/images`.
+- **Development Server**: Lightweight Express.js server for local development.
 
 ## Technology Stack
-- **Engine**: Three.js (3D rendering)
-- **Animation**: GSAP (ScrollTrigger for smooth scrolling interactions)
-- **Runtime**: Bun / Node.js (for local server serving)
+- **Core**: Three.js, GSAP
+- **Runtime**: Node.js (with support for Bun)
 - **Server**: Express.js
 
 ## Project Structure
 ```text
 .
-├── assets/           # 3D models and base textures
-├── src/assets/       # UI/Background imagery
-├── scripts/          # Utility scripts for asset processing
-├── index.html        # Entry point
-├── main.css          # Styling
-├── script.js         # Core Three.js and GSAP initialization logic
-└── server.js         # Express server for local development
+├── assets/           # Raw 3D assets and textures
+├── src/assets/       # Processed UI and background imagery
+├── scripts/          # Utility scripts for asset generation
+├── .github/          # CI/CD and maintenance workflows
+├── index.html        # Project entry point
+├── main.css          # Application styles
+├── script.js         # Three.js and GSAP core logic
+└── server.js         # Express development server
 ```
 
 ## Prerequisites
-- [Bun](https://bun.sh/) (recommended) or [Node.js](https://nodejs.org/) (v18 or higher)
+- Node.js (v18 or higher) or [Bun](https://bun.sh/)
 
 ## Installation & Setup
 
@@ -36,27 +42,30 @@ The A320-airplane repository is a frontend-focused educational project designed 
 
 2. Install dependencies:
    ```bash
-   bun install
-   # OR
    npm install
+   # OR
+   bun install
    ```
 
 ## Running the Project
 
-To start the local development server:
+Start the local development server:
 
 ```bash
+# Using npm
+npm run dev
+
 # Using Bun
 bun run dev
-
-# Using Node.js
-node server.js
 ```
 
 Access the application at `http://localhost:3000`.
 
 ## Contribution Guidelines
-Contributions are welcome. Please ensure that any changes to the 3D model processing scripts or core rendering logic are well-documented in the `scripts/` directory. For styling changes, please adhere to the existing CSS structure in `main.css`.
+Contributions are welcome. Please ensure that:
+- Any modifications to 3D rendering logic are tested against `script.js`.
+- New assets are placed in the appropriate `assets/` or `src/assets/` directories.
+- Code formatting remains consistent with existing project patterns.
 
 ## License
 This project is for educational purposes. All assets are used for demonstration only.
