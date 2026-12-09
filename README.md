@@ -1,29 +1,29 @@
 # A320 Airplane 3D Showcase
 
-This project provides an interactive 3D visualization of an Airbus A320 model, utilizing Three.js and GSAP ScrollTrigger to provide a smooth, scroll-based experience.
+This project provides an interactive 3D visualization of an Airbus A320 model, leveraging Three.js for rendering and GSAP for scroll-based animations.
 
 ## Overview
-The A320-airplane repository is a frontend-focused project designed to showcase a 3D model of an A320 aircraft. It leverages web-based 3D rendering to create an immersive visual experience.
+The A320-airplane repository is a lightweight frontend application designed to showcase a 3D aircraft model. It uses a Node.js/Express server to serve static assets and the core application logic.
 
 ## Features
-- **3D Rendering**: Interactive visualization of `assets/plane.obj` using Three.js.
-- **Scroll Animations**: GSAP ScrollTrigger integration for dynamic viewing transitions.
-- **Asset Management**: Includes optimized backgrounds and textures located in `src/assets/images`.
-- **Development Server**: Lightweight Express.js server for local development.
+- **3D Rendering**: Immersive visualization of `assets/plane.obj` using Three.js.
+- **Scroll Animations**: GSAP ScrollTrigger integration for dynamic motion transitions.
+- **Asset Management**: Optimized environment backgrounds and textures located in `src/assets/images`.
+- **Development Server**: Lightweight Express.js server for efficient local development.
 
 ## Technology Stack
 - **Core**: Three.js, GSAP
-- **Runtime**: Node.js / Bun
+- **Runtime**: Node.js or Bun
 - **Server**: Express.js
 
 ## Project Structure
 ```text
 .
-├── assets/           # Raw 3D assets and textures
+├── assets/           # Raw 3D models and base assets
 ├── src/assets/       # UI and background imagery
 ├── scripts/          # Asset generation utility scripts
-├── .github/          # CI/CD and maintenance workflows
-├── index.html        # Project entry point
+├── .github/          # CI/CD and automation workflows
+├── index.html        # Main entry point
 ├── main.css          # Application styles
 ├── script.js         # Core Three.js and GSAP logic
 └── server.js         # Express development server
@@ -61,9 +61,9 @@ Access the application at `http://localhost:3000`.
 
 ## Contribution Guidelines
 Contributions are welcome. Please ensure that:
-- Any modifications to rendering logic are tested against `script.js`.
+- Modifications to rendering logic are tested in `script.js`.
 - New assets are organized within the appropriate directories under `src/assets/`.
-- Code formatting remains consistent with existing project patterns.
+- Code formatting remains consistent with the current project patterns.
 
 ## License
 This project is for educational purposes. All assets are used for demonstration only.
