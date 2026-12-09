@@ -1,84 +1,62 @@
-# A320 Airplane Project
+# A320 Airplane 3D Showcase
 
-![A320 Cockpit Simulation](https://github.com/AndyMagwayer/A320-airplane/blob/main/Screenshot%202023-10-01%20164837.png)
+This project provides an interactive 3D visualization of an Airbus A320 model, utilizing Three.js and GSAP ScrollTrigger to provide a smooth, scroll-based experience.
 
-Интерактивный веб-симулятор бортовых систем и авионики авиалайнера **Airbus A320**, моделирующий логику электродистанционного управления (Fly-By-Wire), законы управления (Normal / Alternate / Direct Law) и приборную панель кабины пилотов.
+## Overview
+The A320-airplane repository is a frontend-focused educational project designed to showcase a 3D model of an A320 aircraft. It leverages web-based 3D rendering to create an immersive visual experience, moving away from static images to dynamic interactive models.
 
-- **Онлайн-демо:** [a320-airplane-maga.netlify.app](https://a320-airplane-maga.netlify.app/)
-- **Воздушное судно:** Airbus A320-200 (CFM56 / IAE V2500)
-- **Стек:** Modern Web (HTML5 Canvas, CSS3, Vanilla JavaScript / Bun)
+## Technology Stack
+- **Engine**: Three.js (3D rendering)
+- **Animation**: GSAP (ScrollTrigger for smooth scrolling interactions)
+- **Runtime**: Bun / Node.js (for local server serving)
+- **Server**: Express.js
 
----
-
-## Обзор систем симулятора
-
-Симулятор A320 реализует математическую модель динамики полета и ключевые подсистемы авионики:
-1. **Fly-By-Wire (FBW) Logic**: Законы управления (Normal Law) с защитой от сваливания (Alpha Floor), ограничением угла тангажа (+30°/-15°) и крена (до 67°).
-2. **Приборное оборудование кабины**:
-   - **PFD (Primary Flight Display)**: Авиагоризонт, лента приборной скорости (IAS), барометрическая высота, вариометр (VSI).
-   - **ND (Navigation Display)**: Компасная роза, путевые точки маршрута, векторы сноса и индикация режимов автопилота.
-   - **E/WD (Engine / Warning Display)**: Параметры двигателей N1/N2, температура выхлопных газов (EGT), расход топлива.
-3. **Навигационный комплекс**: Автопилот, автотяга (A/THR), удержание высоты и захват курсового глиссадного луча (ILS/LOC).
-
----
-
-## Архитектура проекта
-
-```
-A320-airplane/
-├── index.html            # Главное окно кокпита и холст рендеринга
-├── script.js             # Авионика, математика законов FBW и цикл симуляции
-├── main.css              # Оформление приборных панелей и ночная подсветка
-├── assets/               # Текстуры кабин, аудио-звуки тумблеров и шкалы приборов
-├── scripts/              # Утилиты верификации и сценарии тестирования
-├── server.js             # Опциональный локальный WebSocket-сервер телеметрии
-├── package.json          # Метаданные проекта и скрипты запуска
-└── bun.lock              # Файл блокировки пакетного менеджера Bun
+## Project Structure
+```text
+.
+├── assets/           # 3D models and base textures
+├── src/assets/       # UI/Background imagery
+├── scripts/          # Utility scripts for asset processing
+├── index.html        # Entry point
+├── main.css          # Styling
+├── script.js         # Core Three.js and GSAP initialization logic
+└── server.js         # Express server for local development
 ```
 
----
+## Prerequisites
+- [Bun](https://bun.sh/) (recommended) or [Node.js](https://nodejs.org/) (v18 or higher)
 
-## Быстрый старт
+## Installation & Setup
 
-### Требования
-- [Bun](https://bun.sh/) (рекомендуется) или [Node.js](https://nodejs.org/) v18+
-- Современный браузер с поддержкой аппаратного ускорения Canvas / WebGL
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/AndyMagwayer/A320-airplane.git
+   cd A320-airplane
+   ```
 
-### Установка и запуск
+2. Install dependencies:
+   ```bash
+   bun install
+   # OR
+   npm install
+   ```
+
+## Running the Project
+
+To start the local development server:
 
 ```bash
-# Клонирование репозитория
-git clone https://github.com/AndyMagwayer/A320-airplane.git
-cd A320-airplane
-
-# Установка зависимостей
-bun install
-
-# Запуск локального симулятора
+# Using Bun
 bun run dev
-# или через Node.js:
+
+# Using Node.js
 node server.js
 ```
 
-Откройте `http://localhost:3000` в браузере для входа в кабину пилотов.
+Access the application at `http://localhost:3000`.
 
----
+## Contribution Guidelines
+Contributions are welcome. Please ensure that any changes to the 3D model processing scripts or core rendering logic are well-documented in the `scripts/` directory. For styling changes, please adhere to the existing CSS structure in `main.css`.
 
-## Проверенные подсистемы авионики
-
-- [x] **Primary Flight Display (PFD)**: Искусственный горизонт, шкалы скорости и высоты, директорная стрелка (FD).
-- [x] **Navigation Display (ND)**: Режимы ARC / ROSE NAV, отображение точек маршрута.
-- [x] **Контроль параметров силовой установки**: N1 %, EGT °C, часовой расход керосина.
-- [x] **Защитные оболочки FBW**: Ограничение перегрузки (+2.5g/-1.0g), защита по углу атаки.
-
----
-
-## Регламент технического обслуживания
-
-> **David Autonomous Maintenance**: Ревизия документации, верификация архитектуры и аудит контрольного среза выполнены в **12/09/2026, 11:13:45** (Asia/Tashkent). Все спецификации синхронизированы с репозиторием.
-
----
-
-## Лицензия
-
-Создано в образовательных и исследовательских целях. Все права на товарные знаки Airbus принадлежат Airbus S.A.S.
+## License
+This project is for educational purposes. All assets are used for demonstration only.
