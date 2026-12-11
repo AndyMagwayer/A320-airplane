@@ -1,85 +1,95 @@
 # A320 Airplane Project
 
-![A320 Cockpit Simulation](https://github.com/AndyMagwayer/A320-airplane/blob/main/Screenshot%202023-10-01%20164837.png)
+![A320 Cockpit Simulation](Screenshot%202023-10-01%20164837.png)
 
-Интерактивный веб-симулятор бортовых систем и авионики авиалайнера **Airbus A320**, моделирующий логику электродистанционного управления (Fly-By-Wire), законы управления (Normal / Alternate / Direct Law) и приборную панель кабины пилотов.
+An interactive 3D A320 airplane showcase and simulation built with Three.js, GSAP ScrollTrigger, and an Express backend.
 
-- **Онлайн-демо:** [a320-airplane-maga.netlify.app](https://a320-airplane-maga.netlify.app/)
-- **Воздушное судно:** Airbus A320-200 (CFM56 / IAE V2500)
-- **Стек:** Modern Web (HTML5 Canvas, CSS3, Vanilla JavaScript / Bun)
-
----
-
-## Обзор систем симулятора
-
-Симулятор A320 реализует математическую модель динамики полета и ключевые подсистемы авионики:
-1. **Fly-By-Wire (FBW) Logic**: Законы управления (Normal Law) с защитой от сваливания (Alpha Floor), ограничением угла тангажа (+30°/-15°) и крена (до 67°).
-2. **Приборное оборудование кабины**:
-   - **PFD (Primary Flight Display)**: Авиагоризонт, лента приборной скорости (IAS), барометрическая высота, вариометр (VSI).
-   - **ND (Navigation Display)**: Компасная роза, путевые точки маршрута, векторы сноса и индикация режимов автопилота.
-   - **E/WD (Engine / Warning Display)**: Параметры двигателей N1/N2, температура выхлопных газов (EGT), расход топлива.
-3. **Навигационный комплекс**: Автопилот, автотяга (A/THR), удержание высоты и захват курсового глиссадного луча (ILS/LOC).
+- **Online Demo:** [a320-airplane-maga.netlify.app](https://a320-airplane-maga.netlify.app/)
+- **Tech Stack:** HTML5, CSS3, JavaScript (ES Modules), Three.js, GSAP, Express
 
 ---
 
-## Архитектура проекта
+## Project Overview
+
+This project provides an immersive 3D visualization and interactive experience of an Airbus A320 aircraft. Utilizing modern web technologies and 3D rendering capabilities, it delivers a smooth interactive showcase featuring dynamic lighting, environment textures, and animated 3D assets.
+
+---
+
+## Features
+
+- **Interactive 3D Render:** Powered by Three.js with custom 3D models (`.obj` assets).
+- **Scroll-Driven Animations:** Utilizes GSAP ScrollTrigger for cinematic camera movements and transitions.
+- **Asset Management:** Custom skyboxes, ground textures, and atmospheric environment elements.
+- **Lightweight Backend:** Express server setup to serve static files and run local development seamlessly.
+
+---
+
+## Project Structure
 
 ```
 A320-airplane/
-├── index.html            # Главное окно кокпита и холст рендеринга
-├── script.js             # Авионика, математика законов FBW и цикл симуляции
-├── main.css              # Оформление приборных панелей и ночная подсветка
-├── assets/               # Текстуры кабин, аудио-звуки тумблеров и шкалы приборов
-├── scripts/              # Утилиты верификации и сценарии тестирования
-├── server.js             # Опциональный локальный WebSocket-сервер телеметрии
-├── package.json          # Метаданные проекта и скрипты запуска
-└── bun.lock              # Файл блокировки пакетного менеджера Bun
+├── index.html            # Main entry point for the web application
+├── script.js             # Core client-side Three.js and animation logic
+├── main.css              # Application styling and layout rules
+├── server.js             # Express server for local hosting
+├── package.json          # Project metadata and dependencies
+├── assets/               # 3D models (.obj), textures, and background images
+├── src/                  # Source assets, imagery, and modular files
+└── scripts/              # Utility and build/generation scripts
 ```
 
 ---
 
-## Быстрый старт
+## Prerequisites
 
-### Требования
-- [Bun](https://bun.sh/) (рекомендуется) или [Node.js](https://nodejs.org/) v18+
-- Современный браузер с поддержкой аппаратного ускорения Canvas / WebGL
+- [Bun](https://bun.sh/) or [Node.js](https://nodejs.org/) (v18+ recommended)
+- A modern web browser with WebGL support
 
-### Установка и запуск
+---
+
+## Installation & Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/AndyMagwayer/A320-airplane.git
+   cd A320-airplane
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   bun install
+   # or using npm:
+   npm install
+   ```
+
+---
+
+## Running & Development
+
+To start the local development server:
 
 ```bash
-# Клонирование репозитория
-git clone https://github.com/AndyMagwayer/A320-airplane.git
-cd A320-airplane
-
-# Установка зависимостей
-bun install
-
-# Запуск локального симулятора
 bun run dev
-# или через Node.js:
+# or
 node server.js
 ```
 
-Откройте `http://localhost:3000` в браузере для входа в кабину пилотов.
+Open your browser and navigate to `http://localhost:3000` (or the port specified by your environment).
 
 ---
 
-## Проверенные подсистемы авионики
+## Contribution Guidelines
 
-- [x] **Primary Flight Display (PFD)**: Искусственный горизонт, шкалы скорости и высоты, директорная стрелка (FD).
-- [x] **Navigation Display (ND)**: Режимы ARC / ROSE NAV, отображение точек маршрута.
-- [x] **Контроль параметров силовой установки**: N1 %, EGT °C, часовой расход керосина.
-- [x] **Защитные оболочки FBW**: Ограничение перегрузки (+2.5g/-1.0g), защита по углу атаки.
+Contributions, bug reports, and feature requests are welcome! Please feel free to open an issue or submit a pull request.
 
----
-
-## Регламент технического обслуживания
-
-> **David Autonomous Maintenance**: Ревизия документации, верификация архитектуры и аудит контрольного среза выполнены в **12/10/2026, 18:00:08** (Asia/Tashkent). Все спецификации синхронизированы с репозиторием.
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'feat: Add AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## Лицензия
+## License
 
-Создано в образовательных и исследовательских целях. Все права на товарные знаки Airbus принадлежат Airbus S.A.S.
-<!-- David Maintenance Verified: 2026-12-11 12:35:02 (Asia/Tashkent) -->
+Created for educational and showcase purposes. All Airbus trademarks and related assets remain property of their respective owners.
