@@ -1,95 +1,139 @@
-# A320 Airplane Project
+# A320 Airplane 3D Experience
 
 ![A320 Cockpit Simulation](Screenshot%202023-10-01%20164837.png)
 
-An interactive 3D A320 airplane showcase and simulation built with Three.js, GSAP ScrollTrigger, and an Express backend.
+An interactive 3D Airbus A320 showcase and visual simulation rendered using Three.js, animated with GSAP ScrollTrigger, and served with a lightweight Express backend.
 
-- **Online Demo:** [a320-airplane-maga.netlify.app](https://a320-airplane-maga.netlify.app/)
-- **Tech Stack:** HTML5, CSS3, JavaScript (ES Modules), Three.js, GSAP, Express
+- **Live Showcase:** [a320-airplane-maga.netlify.app](https://a320-airplane-maga.netlify.app/)
 
 ---
 
 ## Project Overview
 
-This project provides an immersive 3D visualization and interactive experience of an Airbus A320 aircraft. Utilizing modern web technologies and 3D rendering capabilities, it delivers a smooth interactive showcase featuring dynamic lighting, environment textures, and animated 3D assets.
+This application renders an Airbus A320 aircraft model in a 3D WebGL viewport. As the user scrolls through the presentation, GSAP ScrollTrigger dynamically rotates the camera and aircraft through multiple flight angles and atmospheric environment backdrops (cloud layers, sunset lighting, and aerial terrain).
 
 ---
 
 ## Features
 
-- **Interactive 3D Render:** Powered by Three.js with custom 3D models (`.obj` assets).
-- **Scroll-Driven Animations:** Utilizes GSAP ScrollTrigger for cinematic camera movements and transitions.
-- **Asset Management:** Custom skyboxes, ground textures, and atmospheric environment elements.
-- **Lightweight Backend:** Express server setup to serve static files and run local development seamlessly.
+- **3D Aircraft Rendering:** Interactive WebGL scene rendered with Three.js, supporting directional lighting, shadows, and custom `.obj` 3D geometry.
+- **Scroll-Synchronized Animation:** Cinematic camera sweeps, pitch/roll motions, and perspective changes orchestrated by GSAP ScrollTrigger.
+- **Dynamic Backdrops & Environments:** Layered atmospheric visuals including sunset skies, volumetric cloud vectors, and aerial terrain maps.
+- **Asset Generation Tooling:** Includes a standalone Node.js utility script (`scripts/generate_plane_obj.js`) to procedurally synthesize and regenerate the aircraft Wavefront `.obj` mesh.
+- **Configurable Server:** Built-in Express server with `.env` port configuration for local development and containerized deployments.
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+ Modules)
+- **3D Graphics & Animation:** [Three.js](https://threejs.org/), [GSAP](https://greensock.com/gsap/) with [ScrollTrigger](https://greensock.com/scrolltrigger/)
+- **Backend:** Node.js, [Express](https://expressjs.com/) v5
+- **Runtime & Package Managers:** Bun / Node.js (npm)
 
 ---
 
 ## Project Structure
 
-```
-A320-airplane/
-├── index.html            # Main entry point for the web application
-├── script.js             # Core client-side Three.js and animation logic
-├── main.css              # Application styling and layout rules
-├── server.js             # Express server for local hosting
-├── package.json          # Project metadata and dependencies
-├── assets/               # 3D models (.obj), textures, and background images
-├── src/                  # Source assets, imagery, and modular files
-└── scripts/              # Utility and build/generation scripts
+```text
+.env.example                     # Sample environment variables
+index.html                       # Application shell and 3D canvas container
+main.css                         # Layout, typography, and viewport styling
+script.js                        # Three.js scene setup and GSAP animation logic
+server.js                        # Express static file server
+package.json                     # Dependency manifests and scripts
+assets/
+├── clouds.svg                   # Vector cloud overlay
+├── ground.jpg                   # Aerial ground texture
+├── plane.obj                    # 3D aircraft mesh geometry
+└── sunset.jpg                   # Sunset skybox texture
+scripts/
+└── generate_plane_obj.js        # Procedural generator for plane.obj
+src/assets/images/               # Aerial landscapes, clouds, and sky imagery
 ```
 
 ---
 
 ## Prerequisites
 
-- [Bun](https://bun.sh/) or [Node.js](https://nodejs.org/) (v18+ recommended)
-- A modern web browser with WebGL support
+- **Node.js** v18.0.0 or higher, or **Bun** v1.0.0+
+- A modern web browser with WebGL 1.0/2.0 hardware acceleration enabled
 
 ---
 
-## Installation & Setup
+## Getting Started
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/AndyMagwayer/A320-airplane.git
-   cd A320-airplane
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   bun install
-   # or using npm:
-   npm install
-   ```
-
----
-
-## Running & Development
-
-To start the local development server:
+### 1. Clone the Repository
 
 ```bash
-bun run dev
-# or
-node server.js
+git clone https://github.com/AndyMagwayer/A320-airplane.git
+cd A320-airplane
 ```
 
-Open your browser and navigate to `http://localhost:3000` (or the port specified by your environment).
+### 2. Environment Configuration
+
+Copy `.env.example` to create your local `.env` configuration:
+
+```bash
+cp .env.example .env
+```
+
+Configure the desired port (defaults to `3000` if unspecified):
+
+```env
+PORT=3000
+```
+
+### 3. Install Dependencies
+
+Using **npm**:
+```bash
+npm install
+```
+
+Or using **Bun**:
+```bash
+bun install
+```
+
+### 4. Run the Development Server
+
+Using **npm**:
+```bash
+npm run dev
+```
+
+Or using **Bun**:
+```bash
+bun run dev
+```
+
+Navigate to `http://localhost:3000` in your web browser.
 
 ---
 
-## Contribution Guidelines
+## Available Scripts
 
-Contributions, bug reports, and feature requests are welcome! Please feel free to open an issue or submit a pull request.
+| Command | Description |
+|---|---|
+| `npm run dev` | Runs the Express server (`server.js`) for local development |
+| `npm start` | Production start command running `node server.js` |
+| `npm run build` | Builds or verifies production static asset availability |
+| `npm run lint` | Runs repository lint validation check |
+| `node scripts/generate_plane_obj.js` | Generates a fresh `plane.obj` 3D model file in `assets/` |
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'feat: Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+---
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/my-feature`).
+3. Commit your changes with clear, conventional messages (`git commit -m 'feat: add cockpit instrumentation'`).
+4. Push to your branch (`git push origin feature/my-feature`).
+5. Open a Pull Request.
 
 ---
 
 ## License
 
-Created for educational and showcase purposes. All Airbus trademarks and related assets remain property of their respective owners.
+This project is available for educational and showcase purposes. Aircraft references and trademarks remain the property of Airbus and their respective copyright holders.
