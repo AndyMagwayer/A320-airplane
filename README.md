@@ -10,6 +10,15 @@
 
 ---
 
+## What the root checkout opens
+
+The root [`package.json`](package.json) identifies this as an A320 showcase, but the current root [`index.html`](index.html) is titled **Pixel Agents | Virtual AI Dev Office**. Treat the simulator description below as project context, not a verified description of what this checkout runs. The deployed link can represent a different revision.
+
+| To inspect | Entry point |
+| --- | --- |
+| Local browser preview | `npm install`, then `npm run dev`; open `http://localhost:3000` |
+| HTTP behavior | [`server.js`](server.js) serves static files and falls back to `index.html`; it does not implement a telemetry server in this file. |
+
 ## Обзор систем симулятора
 
 Симулятор A320 реализует математическую модель динамики полета и ключевые подсистемы авионики:
