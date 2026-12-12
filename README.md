@@ -82,4 +82,4 @@ node server.js
 ## Лицензия
 
 Создано в образовательных и исследовательских целях. Все права на товарные знаки Airbus принадлежат Airbus S.A.S.
-<!-- David Maintenance Verified: 2026-12-12 06:32:39 (Asia/Tashkent) -->
+<!-- David Maintenance Verified: 2026-12-12 09:21:49 (Asia/Tashkent) -->
