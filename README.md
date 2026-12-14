@@ -6,10 +6,10 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 - **3D Rendering**: Utilizes Three.js to render the `assets/plane.obj` model.
 - **Animation**: Implements scroll-driven interaction via GSAP ScrollTrigger.
-- **Asset Management**: Integrated environment textures and skybox support.
+- **Asset Management**: Integrated environment textures and skybox support within `src/assets/images`.
 - **Static Server**: Lightweight Express.js backend for efficient asset delivery.
 
-## Tech Stack
+## Technology Stack
 
 - **Frontend**: Vanilla JavaScript, Three.js, GSAP.
 - **Backend**: Node.js, Express.js.
@@ -19,11 +19,11 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 ```text
 .
-├── assets/           # Primary 3D model (plane.obj) and core textures
+├── assets/           # Primary 3D model and core textures
 ├── src/assets/       # Environment images and secondary textures
-├── scripts/          # Helper utilities (e.g., model processing)
+├── scripts/          # Helper utilities for asset processing
 ├── .github/          # CI/CD and repository workflows
-├── index.html        # Entry point
+├── index.html        # Main entry point
 ├── main.css          # Application styles
 ├── script.js         # Core Three.js and GSAP logic
 ├── server.js         # Express web server configuration
@@ -44,8 +44,9 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 2. **Install dependencies**:
    ```bash
+   # Using Bun
    bun install
-   # OR
+   # OR using npm
    npm install
    ```
 
@@ -65,7 +66,7 @@ Access the application at `http://localhost:3000`.
 
 ## Contribution
 
-Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are verified against standard modern browser rendering pipelines. Maintain the existing asset directory structure when introducing new files.
+Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are verified against standard modern browser rendering pipelines. Maintain the existing directory structure when introducing new files.
 
 ## License
 
