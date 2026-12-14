@@ -5,9 +5,9 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 ## Features
 
 - **3D Rendering**: Real-time rendering of `assets/plane.obj` using Three.js.
-- **Animation**: Scroll-driven interaction logic powered by GSAP ScrollTrigger.
-- **Asset Integration**: Configurable environment textures and aerial background imagery located in `src/assets/images`.
-- **Development Server**: Lightweight Express.js backend for static asset serving and local development.
+- **Interactive Animation**: Scroll-driven visual storytelling powered by GSAP ScrollTrigger.
+- **Asset Management**: Integration of environment textures and optimized aerial background imagery.
+- **Development Server**: Lightweight Express.js backend for static asset hosting.
 
 ## Technology Stack
 
@@ -17,7 +17,7 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 ## Prerequisites
 
-- Node.js (v18+) or Bun (v1.0+)
+- [Bun](https://bun.sh/) (v1.0+) or Node.js (v18+)
 
 ## Installation & Setup
 
@@ -37,11 +37,7 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 Start the development server:
 
 ```bash
-# Using Bun
 bun run dev
-
-# Using Node
-node server.js
 ```
 
 Access the application at `http://localhost:3000`.
@@ -50,20 +46,20 @@ Access the application at `http://localhost:3000`.
 
 ```text
 .
-├── assets/           # Primary 3D model and core textures
-├── src/assets/       # Environment and background imagery
+├── assets/           # Primary 3D model (plane.obj) and core textures
+├── src/assets/       # Environment and aerial background imagery
 ├── scripts/          # Asset processing utilities
-├── .github/          # CI/CD workflows
+├── .github/          # CI/CD automation workflows
 ├── index.html        # Entry point
-├── main.css          # Global styles
+├── main.css          # Global application styles
 ├── script.js         # Three.js & GSAP animation logic
 ├── server.js         # Express server configuration
-└── package.json      # Project dependencies
+└── package.json      # Project metadata and dependencies
 ```
 
 ## Contribution
 
-Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with standard modern browser rendering pipelines and maintain the existing directory structure.
+Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with modern WebGL rendering standards and maintain the established directory hierarchy.
 
 ## License
 
