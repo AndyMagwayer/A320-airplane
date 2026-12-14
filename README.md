@@ -1,34 +1,19 @@
 # A320 Airplane Showcase
 
-An interactive 3D web application featuring an Airbus A320 model, utilizing Three.js for rendering and GSAP for scroll-based animation effects. This project serves as a lightweight demonstration of 3D web integration.
+An interactive 3D web application featuring an Airbus A320 model, utilizing Three.js for rendering and GSAP for scroll-based animation effects.
 
 ## Features
 
-- **3D Rendering**: Renders the `assets/plane.obj` model using Three.js.
-- **Animation**: Implements scroll-driven interaction via GSAP ScrollTrigger.
-- **Asset Management**: Includes environment textures, skybox support, and aerial ground imagery located in `src/assets/images`.
-- **Static Server**: Lightweight Express.js backend for efficient delivery of static assets.
+- **3D Rendering**: Real-time rendering of `assets/plane.obj` using Three.js.
+- **Animation**: Scroll-driven interaction logic powered by GSAP ScrollTrigger.
+- **Asset Integration**: Configurable environment textures and aerial background imagery located in `src/assets/images`.
+- **Development Server**: Lightweight Express.js backend for static asset serving and local development.
 
 ## Technology Stack
 
-- **Frontend**: Vanilla JavaScript, Three.js, GSAP.
-- **Backend**: Node.js, Express.js.
-- **Tooling**: Bun-compatible package management.
-
-## Project Structure
-
-```text
-.
-├── assets/           # Primary 3D model and core textures
-├── src/assets/       # Environment images and secondary textures
-├── scripts/          # Helper utilities for asset processing
-├── .github/          # CI/CD and repository workflows
-├── index.html        # Main entry point
-├── main.css          # Application styles
-├── script.js         # Core Three.js and GSAP logic
-├── server.js         # Express web server configuration
-└── package.json      # Dependencies and project scripts
-```
+- **Frontend**: Vanilla JavaScript, Three.js, GSAP
+- **Backend**: Node.js, Express.js
+- **Runtime/Package Management**: Bun
 
 ## Prerequisites
 
@@ -44,10 +29,7 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 2. **Install dependencies**:
    ```bash
-   # Using Bun
    bun install
-   # OR using npm
-   npm install
    ```
 
 ## Running the Application
@@ -64,9 +46,24 @@ node server.js
 
 Access the application at `http://localhost:3000`.
 
+## Project Structure
+
+```text
+.
+├── assets/           # Primary 3D model and core textures
+├── src/assets/       # Environment and background imagery
+├── scripts/          # Asset processing utilities
+├── .github/          # CI/CD workflows
+├── index.html        # Entry point
+├── main.css          # Global styles
+├── script.js         # Three.js & GSAP animation logic
+├── server.js         # Express server configuration
+└── package.json      # Project dependencies
+```
+
 ## Contribution
 
-Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are verified against standard modern browser rendering pipelines. Maintain the existing directory structure when introducing new files.
+Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with standard modern browser rendering pipelines and maintain the existing directory structure.
 
 ## License
 
