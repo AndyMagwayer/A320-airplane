@@ -4,10 +4,10 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 ## Features
 
-- **3D Rendering**: Utilizes Three.js to render the `assets/plane.obj` model.
+- **3D Rendering**: Renders the `assets/plane.obj` model using Three.js.
 - **Animation**: Implements scroll-driven interaction via GSAP ScrollTrigger.
-- **Asset Management**: Integrated environment textures and skybox support within `src/assets/images`.
-- **Static Server**: Lightweight Express.js backend for efficient asset delivery.
+- **Asset Management**: Includes environment textures, skybox support, and aerial ground imagery located in `src/assets/images`.
+- **Static Server**: Lightweight Express.js backend for efficient delivery of static assets.
 
 ## Technology Stack
 
