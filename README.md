@@ -4,35 +4,35 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 ## Features
 
-- **3D Rendering**: Real-time rendering of `assets/plane.obj` using Three.js.
-- **Interactive Animation**: Scroll-driven visual storytelling powered by GSAP ScrollTrigger.
-- **Asset Management**: Integration of environment textures and optimized aerial background imagery.
-- **Development Server**: Lightweight Express.js backend for static asset hosting.
+- **3D Rendering**: Interactive visualization of `assets/plane.obj` using Three.js.
+- **Scroll Animations**: Dynamic visual storytelling driven by GSAP ScrollTrigger.
+- **Environment Integration**: Optimized aerial background assets and textures hosted in `src/assets/images`.
+- **Development Server**: Lightweight Express.js backend for static asset delivery.
 
 ## Technology Stack
 
 - **Frontend**: Vanilla JavaScript, Three.js, GSAP
 - **Backend**: Node.js, Express.js
-- **Runtime/Package Management**: Bun
+- **Runtime**: Bun
 
 ## Prerequisites
 
-- [Bun](https://bun.sh/) (v1.0+) or Node.js (v18+)
+- [Bun](https://bun.sh/) (v1.0+)
 
 ## Installation & Setup
 
-1. **Clone the repository**:
+1. Clone the repository:
    ```bash
    git clone https://github.com/AndyMagwayer/A320-airplane.git
    cd A320-airplane
    ```
 
-2. **Install dependencies**:
+2. Install dependencies:
    ```bash
    bun install
    ```
 
-## Running the Application
+## Development
 
 Start the development server:
 
@@ -46,20 +46,20 @@ Access the application at `http://localhost:3000`.
 
 ```text
 .
-├── assets/           # Primary 3D model (plane.obj) and core textures
-├── src/assets/       # Environment and aerial background imagery
+├── assets/           # Primary 3D assets and textures
+├── src/assets/       # Optimized aerial and environmental images
 ├── scripts/          # Asset processing utilities
-├── .github/          # CI/CD automation workflows
+├── .github/          # CI/CD workflows
 ├── index.html        # Entry point
 ├── main.css          # Global application styles
-├── script.js         # Three.js & GSAP animation logic
+├── script.js         # Core Three.js and GSAP logic
 ├── server.js         # Express server configuration
-└── package.json      # Project metadata and dependencies
+└── package.json      # Project dependencies and metadata
 ```
 
 ## Contribution
 
-Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with modern WebGL rendering standards and maintain the established directory hierarchy.
+Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with WebGL standards and maintain the established directory hierarchy.
 
 ## License
 
