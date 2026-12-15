@@ -10,7 +10,7 @@ This project provides a 3D visualization platform for an A320 airplane model. It
 
 - **3D Rendering**: Interactive visualization of `assets/plane.obj` using Three.js.
 - **Scroll Animations**: Dynamic visual storytelling driven by GSAP ScrollTrigger.
-- **Environmental Assets**: Optimized aerial, sky, and ground textures maintained in `src/assets/images`.
+- **Environmental Assets**: Curated aerial, sky, and ground textures stored in `src/assets/images`.
 - **Lightweight Backend**: Express.js server for efficient static asset delivery.
 
 ## Technology Stack
