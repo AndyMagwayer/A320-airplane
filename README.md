@@ -8,7 +8,7 @@ This project provides a 3D visualization and interactive exploration of an Airbu
 ## Features
 - **3D Rendering**: Real-time visualization of `assets/plane.obj` using Three.js.
 - **Scroll Interaction**: GSAP ScrollTrigger implementation for smooth, timeline-based animation sequences.
-- **Asset Management**: Integrated pipeline for background textures and environmental imagery stored in `src/assets/images/`.
+- **Asset Management**: Centralized management for background textures and environmental imagery within `src/assets/images/`.
 
 ## Technology Stack
 - **Frontend**: Vanilla JavaScript, Three.js, GSAP
@@ -17,7 +17,8 @@ This project provides a 3D visualization and interactive exploration of an Airbu
 - **Package Management**: Bun
 
 ## Prerequisites
-- Node.js v18+ or [Bun](https://bun.sh/)
+- [Bun](https://bun.sh/) (latest recommended)
+- Node.js v18+
 
 ## Installation & Setup
 
@@ -46,7 +47,7 @@ Access the application at `http://localhost:3000`.
 A320-airplane/
 ├── assets/           # Raw 3D models and base assets
 ├── scripts/          # Asset generation utilities
-├── src/              # Processed graphical assets
+├── src/assets/       # Processed graphical assets
 ├── index.html        # Main entry point
 ├── main.css          # Global styling
 ├── script.js         # Core interaction logic
