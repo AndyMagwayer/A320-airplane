@@ -8,12 +8,12 @@ This project provides a 3D visualization and interactive exploration of an Airbu
 ## Features
 - **3D Rendering**: Real-time visualization of `assets/plane.obj` using Three.js.
 - **Scroll Interaction**: GSAP ScrollTrigger implementation for smooth, timeline-based animation sequences.
-- **Environmental Assets**: Managed asset pipeline for textures and background images stored in `assets/` and `src/assets/`.
+- **Asset Management**: Integrated pipeline for background textures and environmental imagery stored in `src/assets/images/`.
 
 ## Technology Stack
 - **Frontend**: Vanilla JavaScript, Three.js, GSAP
 - **Styling**: CSS3
-- **Backend**: Node.js/Express (server.js)
+- **Backend**: Node.js/Express
 - **Package Management**: Bun
 
 ## Prerequisites
@@ -44,20 +44,20 @@ Access the application at `http://localhost:3000`.
 ## Project Structure
 ```text
 A320-airplane/
-├── assets/           # Raw 3D models and static environment textures
-├── scripts/          # Asset processing and generation utilities
-├── src/              # Processed graphical assets and images
+├── assets/           # Raw 3D models and base assets
+├── scripts/          # Asset generation utilities
+├── src/              # Processed graphical assets
 ├── index.html        # Main entry point
 ├── main.css          # Global styling
-├── script.js         # Core Three.js and GSAP interaction logic
+├── script.js         # Core interaction logic
 └── server.js         # Express development server
 ```
 
 ## Contribution
 Contributions are welcome. Please ensure that:
-1. All new assets are categorized into the appropriate `src/assets` or `assets/` subdirectories.
-2. Logic remains modular and follows existing code style conventions.
-3. Pull requests include a description of the changes made and verify functionality in the local environment.
+1. All new assets are placed in the appropriate `src/assets` subdirectories.
+2. Logic follows existing code style conventions.
+3. Pull requests include a clear description of the changes made.
 
 ## License
 This project is provided for research and demonstration purposes.
