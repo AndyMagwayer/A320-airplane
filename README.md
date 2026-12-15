@@ -6,8 +6,8 @@ An interactive 3D web application featuring an Airbus A320 model, utilizing Thre
 
 - **3D Rendering**: Interactive visualization of `assets/plane.obj` using Three.js.
 - **Scroll Animations**: Dynamic visual storytelling driven by GSAP ScrollTrigger.
-- **Environment Integration**: Optimized aerial background assets and textures hosted in `src/assets/images`.
-- **Development Server**: Lightweight Express.js backend for static asset delivery.
+- **Environment Integration**: Optimized aerial and environmental assets managed in `src/assets/images`.
+- **Static Server**: Lightweight Express.js backend for efficient asset delivery.
 
 ## Technology Stack
 
@@ -46,11 +46,11 @@ Access the application at `http://localhost:3000`.
 
 ```text
 .
-├── assets/           # Primary 3D assets and textures
-├── src/assets/       # Optimized aerial and environmental images
-├── scripts/          # Asset processing utilities
-├── .github/          # CI/CD workflows
-├── index.html        # Entry point
+├── assets/           # Primary 3D model and legacy assets
+├── src/assets/       # Optimized aerial and environmental image textures
+├── scripts/          # Asset processing and generation utilities
+├── .github/          # CI/CD workflow configurations
+├── index.html        # Main entry point
 ├── main.css          # Global application styles
 ├── script.js         # Core Three.js and GSAP logic
 ├── server.js         # Express server configuration
@@ -59,9 +59,8 @@ Access the application at `http://localhost:3000`.
 
 ## Contribution
 
-Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with WebGL standards and maintain the established directory hierarchy.
+Contributions are welcome. Please ensure that modifications to 3D assets or animation logic are compatible with WebGL standards and maintain the established directory structure.
 
 ## License
 
 This project is intended for educational purposes. Airbus trademarks remain the property of their respective owners.
-<!-- David Maintenance Verified: 2026-12-15 13:47:17 (Asia/Tashkent) -->
