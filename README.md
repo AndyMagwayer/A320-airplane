@@ -1,30 +1,31 @@
 # A320 Airplane 3D Showcase
 
-An interactive 3D WebGL visualization and storytelling experience featuring an Airbus A320 model, built with Three.js, GSAP ScrollTrigger, and an Express static server.
+An interactive 3D WebGL visualization featuring an Airbus A320 model, utilizing Three.js and GSAP ScrollTrigger, served via an Express static server.
 
 ## Overview
 
-This application renders an interactive 3D model of an Airbus A320 (`assets/plane.obj`) in a WebGL scene. Camera perspectives, model orientation, and narrative transitions are choreographed to user scroll position using GSAP ScrollTrigger against responsive backdrop layers.
+This application renders an interactive 3D model of an Airbus A320 (`assets/plane.obj`) in a WebGL scene. Camera perspectives and model orientation are synchronized to user scroll position using GSAP ScrollTrigger, providing a narrative flight experience against responsive backdrop layers.
 
 ## Features
 
-- **3D Aircraft Visualization**: Loads and renders the Wavefront OBJ model (`assets/plane.obj`) using Three.js OBJLoader.
-- **Scroll-Driven Choreography**: Synchronizes camera movements and flight paths with scroll gestures via GSAP ScrollTrigger.
-- **Layered Environmental Visuals**: Incorporates cloud, sky, and terrain imagery (`assets/` and `src/assets/images/`) for atmospheric depth.
-- **Model Generation Utility**: Contains `scripts/generate_plane_obj.js` to inspect, generate, or pre-process procedural OBJ geometry.
-- **Lightweight Development Server**: Express-based local static server with configurable environment variables.
+- **3D Aircraft Rendering**: Loads and renders the Wavefront OBJ model via Three.js.
+- **Scroll-Synchronized Animation**: Leverages GSAP ScrollTrigger to choreograph camera movement with scroll depth.
+- **Asset Management**: Includes structured image assets for sky and terrain backgrounds.
+- **Procedural Utility**: Contains `scripts/generate_plane_obj.js` for handling geometry generation.
+- **Express Server**: Lightweight static file server for local development.
 
 ## Technology Stack
 
 - **Frontend**: Vanilla JavaScript (ES6+), HTML5 Canvas, CSS3
-- **Graphics & Animation**: Three.js, GSAP (GreenSock) with ScrollTrigger
-- **Runtime & Package Management**: Node.js (v18+) or Bun
+- **Graphics**: Three.js
+- **Animation**: GSAP (ScrollTrigger)
+- **Runtime**: Node.js or Bun
 - **Server**: Express 5
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18.0.0 or higher) or [Bun](https://bun.sh/) (v1.0.0 or higher)
-- A WebGL-compatible modern web browser (Chrome, Firefox, Safari, Edge)
+- [Node.js](https://nodejs.org/) (v18.0.0+) or [Bun](https://bun.sh/) (v1.0.0+)
+- A WebGL-compatible modern web browser
 
 ## Installation & Setup
 
@@ -35,32 +36,22 @@ This application renders an interactive 3D model of an Airbus A320 (`assets/plan
    ```
 
 2. **Install dependencies:**
-   Using Bun:
    ```bash
    bun install
-   ```
-   Or using npm:
-   ```bash
+   # OR
    npm install
-   ```
-
-3. **Environment Setup (Optional):**
-   Copy the example environment configuration if custom port or host settings are needed:
-   ```bash
-   cp .env.example .env
    ```
 
 ## Running & Development
 
-Start the local server:
+Start the local development server:
 ```bash
 bun run dev
-# or: npm run dev
+# OR
+npm run dev
 ```
 
-By default, the server listens at `http://localhost:3000` (or the port specified in your environment variables).
-
-To run the OBJ generator script independently:
+The server defaults to `http://localhost:3000`. To run the OBJ generator script independently:
 ```bash
 node scripts/generate_plane_obj.js
 ```
@@ -68,28 +59,19 @@ node scripts/generate_plane_obj.js
 ## Project Structure
 
 ```text
-A320-airplane/
-├── assets/                     # Core runtime 3D assets and textures
-│   ├── clouds.svg
-│   ├── ground.jpg
-│   ├── plane.obj
-│   └── sunset.jpg
-├── scripts/                    # Build and geometry generation scripts
-│   └── generate_plane_obj.js
-├── src/
-│   └── assets/
-│       └── images/             # Background variations and aerial textures
-├── .env.example                # Sample environment configuration
-├── index.html                  # HTML layout and WebGL canvas mount point
-├── main.css                    # Layout styling and scroll container styles
-├── package.json                # Project dependencies and npm scripts
-├── script.js                   # Three.js scene setup and GSAP scroll timelines
-└── server.js                   # Express static asset server
+├── assets/           # 3D models and base textures
+├── scripts/          # Geometry and build utility scripts
+├── src/assets/       # Background imagery and texture variations
+├── index.html        # Primary entry point
+├── main.css          # Styling and scroll container configuration
+├── package.json      # Dependency management
+├── script.js         # Three.js core logic and GSAP timelines
+└── server.js         # Express server implementation
 ```
 
-## Contributing
+## Contribution
 
-1. Fork the repository and create a feature branch (`git checkout -b feature/my-feature`).
-2. Ensure code follows standard JavaScript style conventions and preserves 60 FPS WebGL rendering performance.
-3. Validate that 3D assets and textures are optimized for web delivery before committing.
-4. Open a pull request describing your changes.
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/name`).
+3. Maintain 60 FPS performance standards in Three.js implementations.
+4. Submit a pull request with a clear description of changes.
