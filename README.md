@@ -1,18 +1,18 @@
 # A320 Airplane 3D Showcase
 
-An interactive 3D WebGL visualization featuring an Airbus A320 model, utilizing Three.js and GSAP. The application is served via an Express static server and leverages scroll-based animation techniques.
+An interactive 3D WebGL visualization featuring an Airbus A320 model, utilizing Three.js and GSAP for scroll-driven animations. The application is served via a lightweight Express server.
 
 ## Overview
 
-This application renders an interactive 3D model of an Airbus A320 (`assets/plane.obj`) in a WebGL scene. Camera perspectives and model orientation are synchronized to user scroll position using GSAP ScrollTrigger, providing an immersive flight experience against layered background assets.
+This application renders an interactive 3D model of an Airbus A320 (`assets/plane.obj`) in a WebGL scene. It synchronizes camera perspectives and model orientation with user scroll progress using GSAP ScrollTrigger, providing an immersive visual experience.
 
 ## Features
 
-- **3D Aircraft Rendering**: Implements Three.js to load and display Wavefront OBJ models.
-- **Scroll-Synchronized Animation**: Utilizes GSAP ScrollTrigger for scroll-based animation timelines.
-- **Asset Management**: Includes optimized background imagery and textures located in `src/assets/images`.
-- **Utility Scripts**: Includes a Node.js utility (`scripts/generate_plane_obj.js`) for geometry management.
-- **Static Server**: Lightweight Express implementation for serving the frontend application.
+- **3D Aircraft Rendering**: Implements Three.js to display Wavefront OBJ models.
+- **Scroll-Synchronized Animation**: Utilizes GSAP ScrollTrigger for seamless scroll-based animation timelines.
+- **Asset Management**: Optimized background imagery and textures organized in `src/assets/images`.
+- **Utility Scripts**: Includes a Node.js utility (`scripts/generate_plane_obj.js`) for geometry processing.
+- **Static Server**: Express-based implementation for serving the frontend application.
 
 ## Technology Stack
 
@@ -44,12 +44,12 @@ This application renders an interactive 3D model of an Airbus A320 (`assets/plan
 
 ## Running & Development
 
-Start the local development server:
+Start the development server:
 ```bash
 # Using Bun
 bun run dev
 
-# Using Node/npm
+# Using Node
 npm run dev
 ```
 
@@ -64,12 +64,12 @@ node scripts/generate_plane_obj.js
 
 ```text
 ├── assets/           # 3D models and base textures
-├── scripts/          # Geometry and build utility scripts
-├── src/assets/       # Background imagery and texture variations
-├── index.html        # Primary entry point
-├── main.css          # Application styling
+├── scripts/          # Geometry and utility scripts
+├── src/assets/       # Background imagery variations
+├── index.html        # Entry point
+├── main.css          # Application styles
 ├── package.json      # Dependency management
-├── script.js         # Three.js core logic and GSAP timelines
+├── script.js         # Core Three.js and GSAP logic
 └── server.js         # Express server implementation
 ```
 
@@ -77,6 +77,5 @@ node scripts/generate_plane_obj.js
 
 1. Fork the repository.
 2. Create a feature branch (`git checkout -b feature/your-feature`).
-3. Maintain 60 FPS performance standards in Three.js implementations.
-4. Submit a pull request with a clear description of changes.
-<!-- David Maintenance Verified: 2026-12-16 12:21:41 (Asia/Tashkent) -->
+3. Maintain performance standards for 60 FPS in Three.js animations.
+4. Submit a pull request with a detailed description of your changes.
